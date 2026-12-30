@@ -112,9 +112,15 @@ header{position:sticky;top:16px;z-index:60;width:min(1220px,94%);margin:16px aut
 .drop small{display:block;color:var(--muted);font-size:.8rem;font-weight:300}
 .quote-btn{background:var(--espresso)!important;color:var(--ivory)!important;padding:11px 17px!important;margin-inline-start:6px}
 .quote-btn:hover{background:var(--gold-dark)!important;color:#fffaf0!important}
-.lang-toggle{min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);
-  background:var(--sand);color:var(--gold-dark);cursor:pointer;font-weight:600;transition:.25s;white-space:nowrap;flex:none}
-.lang-toggle:hover{background:var(--sand-2)}
+/* language switch — lives inside the menu, not the header bar */
+.drop.lang-drop{min-width:220px;inset-inline-start:auto;inset-inline-end:0}
+.drop button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;
+  padding:11px 16px;border:0;border-radius:14px;background:none;color:var(--espresso);
+  cursor:pointer;font-weight:500;text-align:start;transition:.2s}
+.drop button:hover{background:var(--sand);color:var(--gold-dark)}
+.drop button .tick{color:var(--gold);opacity:0;font-size:.85rem}
+.drop button.active{color:var(--gold-dark);font-weight:600}
+.drop button.active .tick{opacity:1}
 .burger{display:none;width:48px;height:48px;flex:none;background:var(--sand);border:1px solid var(--line);
   border-radius:50%;color:var(--espresso);cursor:pointer;font-size:1.15rem}
 .mobile{display:none;margin:10px;padding:12px;border:1px solid var(--line);border-radius:26px;
@@ -124,7 +130,15 @@ header{position:sticky;top:16px;z-index:60;width:min(1220px,94%);margin:16px aut
   padding:12px 18px;border-radius:16px;font-weight:500;cursor:pointer;list-style:none}
 .mobile a:hover,.mobile summary:hover{background:var(--sand)}
 .mobile details a{padding-inline-start:34px;color:var(--muted);font-weight:400}
-.mobile .lang-toggle{width:100%;margin-top:10px;min-height:52px}
+.mobile-lang{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  margin-bottom:10px;padding:12px 14px 12px 18px;border:1px solid var(--line);
+  border-radius:20px;background:var(--sand)}
+[dir=rtl] .mobile-lang{padding:12px 18px 12px 14px}
+.mobile-lang>span{font-weight:600;color:var(--gold-dark)}
+.lang-seg{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px;flex:none}
+.lang-seg button{min-height:44px;padding:8px 18px;border:0;border-radius:999px;background:none;
+  color:var(--muted);cursor:pointer;font-weight:600;transition:.25s;white-space:nowrap}
+.lang-seg button.active{background:var(--espresso);color:var(--gold-light)}
 
 /* ============ HERO — editorial, calm ============ */
 .hero{padding:84px 0 96px;background:radial-gradient(820px 460px at 92% -10%,rgba(168,133,63,.14),transparent 62%),var(--ivory)}
@@ -333,7 +347,6 @@ dialog img{width:100%;height:300px;object-fit:cover;border-radius:20px}
   .brand svg{width:38px;height:38px}
   .nav{gap:8px;padding:7px 8px 7px 14px}
   [dir=rtl] .nav{padding:7px 14px 7px 8px}
-  .lang-toggle{padding:8px 14px;min-height:42px}
   .burger{width:46px;height:46px}
   .hero-cta{flex-direction:column;align-items:stretch}
   .hero-cta .btn{width:100%}
@@ -378,16 +391,16 @@ dialog[open]{animation:dlgIn .38s cubic-bezier(.22,1,.36,1)}
 <li><a href="#quality" data-en="Quality &amp; Sorting" data-ar="الجودة والفرز">Quality &amp; Sorting</a></li>
 <li><a href="#packing" data-en="Packing &amp; Shipping" data-ar="التعبئة والشحن">Packing &amp; Shipping</a></li>
 <li><a href="#contact" data-en="Contact" data-ar="تواصل معنا">Contact</a></li>
+<li><button type="button" aria-haspopup="true"><span data-en="Language" data-ar="اللغة">Language</span><span class="chev">▾</span></button><div class="drop lang-drop"><button type="button" data-lang-set="en" class="active" aria-pressed="true"><span>English</span><span class="tick">✓</span></button><button type="button" data-lang-set="ar" aria-pressed="false"><span>العربية</span><span class="tick">✓</span></button></div></li>
 <li><a class="quote-btn" href="#quote" data-en="Request a Quotation" data-ar="اطلب عرض سعر">Request a Quotation</a></li>
 </ul></nav>
-<button class="lang-toggle" type="button" data-lang-toggle aria-label="Switch language">عربي</button>
 <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
 </div>
 <nav class="mobile" id="mobile" aria-label="Mobile">
+<div class="mobile-lang"><span data-en="Language" data-ar="اللغة">Language</span><div class="lang-seg"><button type="button" data-lang-set="en" class="active" aria-pressed="true">English</button><button type="button" data-lang-set="ar" aria-pressed="false">العربية</button></div></div>
 <details><summary><span data-en="About Us" data-ar="عن الشركة">About Us</span><span>▾</span></summary><a href="#about" data-en="Our Story" data-ar="قصتنا">Our Story</a><a href="#leadership" data-en="Leadership" data-ar="الإدارة">Leadership</a><a href="#certifications" data-en="Certifications" data-ar="الشهادات">Certifications</a></details>
 <details><summary><span data-en="Our Products" data-ar="منتجاتنا">Our Products</span><span>▾</span></summary><a href="#products" data-open="green" data-en="Fresh Green Garlic" data-ar="ثوم أخضر طازج">Fresh Green Garlic</a><a href="#products" data-open="red" data-en="Dried Red Garlic" data-ar="ثوم أحمر مجفف">Dried Red Garlic</a><a href="#products" data-open="onions" data-en="Onions" data-ar="بصل">Onions</a><a href="#products" data-open="mango" data-en="Mango" data-ar="مانجو">Mango</a><a href="#products" data-open="produce" data-en="Fresh Produce" data-ar="خضروات طازجة">Fresh Produce</a></details>
 <a href="#quality" data-en="Quality &amp; Sorting" data-ar="الجودة والفرز">Quality &amp; Sorting</a><a href="#packing" data-en="Packing &amp; Shipping" data-ar="التعبئة والشحن">Packing &amp; Shipping</a><a href="#contact" data-en="Contact" data-ar="تواصل معنا">Contact</a><a href="#quote" data-en="Request a Quotation" data-ar="اطلب عرض سعر">Request a Quotation</a>
-<button class="lang-toggle" type="button" data-lang-toggle>عربي</button>
 </nav></header>
 
 <main id="top">
@@ -561,11 +574,15 @@ function setLang(lang){LANG=lang;
   document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
   document.querySelectorAll('[data-en]').forEach(function(el){el.innerHTML=el.getAttribute('data-'+lang);});
   document.querySelectorAll('[data-ph-en]').forEach(function(el){el.placeholder=el.getAttribute('data-ph-'+lang);});
-  document.querySelectorAll('[data-lang-toggle]').forEach(function(b){b.textContent=lang==='ar'?'EN':'عربي';});
+  document.querySelectorAll('[data-lang-set]').forEach(function(b){
+    var on=b.getAttribute('data-lang-set')===lang;
+    b.classList.toggle('active',on);b.setAttribute('aria-pressed',on);});
   document.title=lang==='ar'?'نسر صعيد مصر — تصدير الحاصلات الزراعية المصرية':'Nesr Saeed Misr — Egyptian Agricultural Export';
   renderCards();}
-document.querySelectorAll('[data-lang-toggle]').forEach(function(b){
-  b.addEventListener('click',function(){setLang(LANG==='ar'?'en':'ar');mobile.classList.remove('open');burger.textContent='☰';});});
+document.querySelectorAll('[data-lang-set]').forEach(function(b){
+  b.addEventListener('click',function(){setLang(b.getAttribute('data-lang-set'));
+    mobile.classList.remove('open');burger.textContent='☰';burger.setAttribute('aria-expanded','false');
+    if(document.activeElement)document.activeElement.blur();});});
 document.getElementById('qform').addEventListener('submit',function(e){e.preventDefault();var f=new FormData(e.target);
   var sel=document.getElementById('productSelect');var prod=sel.options[sel.selectedIndex].textContent;
   var lines;
